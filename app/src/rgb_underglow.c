@@ -69,7 +69,9 @@ static const struct device *const ext_power = DEVICE_DT_GET(DT_INST(0, zmk_ext_p
 
 static struct zmk_led_hsb hsb_scale_min_max(struct zmk_led_hsb hsb) {
 #if IS_ENABLED(CONFIG_ZMK_RGB_UNDERGLOW_AUTO_OFF_USB)
-    hsb.b = rgb_usb_powered ? BRT_MAX : 0;
+if (!rgb_usb_powered) {
+    hsb.b = 0;
+}
 #endif
     hsb.b = CONFIG_ZMK_RGB_UNDERGLOW_BRT_MIN +
             (CONFIG_ZMK_RGB_UNDERGLOW_BRT_MAX - CONFIG_ZMK_RGB_UNDERGLOW_BRT_MIN) * hsb.b /
